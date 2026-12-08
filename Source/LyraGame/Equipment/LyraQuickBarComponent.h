@@ -27,6 +27,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Lyra")
 	void CycleActiveSlotBackward();
 
+	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Lyra")
+	void UnequipWeapons();
+	
 	UFUNCTION(Server, Reliable, BlueprintCallable, Category="Lyra")
 	void SetActiveSlotIndex(int32 NewIndex);
 

@@ -132,6 +132,15 @@ ULyraEquipmentManagerComponent* ULyraQuickBarComponent::FindEquipmentManager() c
 	return nullptr;
 }
 
+void ULyraQuickBarComponent::UnequipWeapons()
+{
+	UnequipItemInSlot();
+
+	ActiveSlotIndex = -1;
+
+	OnRep_ActiveSlotIndex();
+} 
+
 void ULyraQuickBarComponent::SetActiveSlotIndex_Implementation(int32 NewIndex)
 {
 	if (Slots.IsValidIndex(NewIndex) && (ActiveSlotIndex != NewIndex))
